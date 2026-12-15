@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#18150f" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- use-credentials: without it the browser asks for this file without the lab certificate. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+    <title>Resolutions | Homelab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-group">
+          <a class="home-link" href="https://home.lab.internal/" aria-label="Homepage, all apps" title="All apps">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          </a>
+          <a class="brand" href="/" aria-label="Homelab Resolutions">
+            <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+            <span>homelab <strong>resolutions</strong></span>
+          </a>
+        </div>
+        <button class="name-button" id="edit-name" type="button" title="Change your name" hidden></button>
+      </header>
+
+      <main>
+        <p class="page-error" id="page-error" role="alert" hidden></p>
+
+        <section class="intro" id="intro" hidden>
+          <div>
+            <p class="eyebrow">One year, a few promises</p>
+            <h1>Resolutions for <span id="year-title"></span></h1>
+            <p class="intro-copy" id="intro-copy"></p>
+          </div>
+          <nav class="year-switch" aria-label="Year">
+            <button class="icon-button" id="year-previous" type="button" aria-label="Previous year">‹</button>
+            <label class="sr-only" for="year">Year</label>
+            <select id="year"></select>
+            <button class="icon-button" id="year-next" type="button" aria-label="Next year">›</button>
+          </nav>
+        </section>
+
+        <div class="people" id="people"></div>
+      </main>
+
+      <footer class="site-footer">Small steps, counted, add up to a year you chose.</footer>
+    </div>
+
+    <dialog class="dialog" id="names" aria-labelledby="names-heading">
+      <form id="names-form" autocomplete="off">
+        <h2 id="names-heading">Your name</h2>
+        <label><span class="sr-only">Name</span><input id="name" maxlength="40" required></label>
+        <p class="form-error" id="name-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" id="names-cancel" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="objective-dialog" aria-labelledby="objective-heading">
+      <form id="objective-form" autocomplete="off">
+        <h2 id="objective-heading">New resolution</h2>
+        <label>Resolution
+          <input id="objective-title" maxlength="120" required placeholder="Play more ping pong">
+        </label>
+        <fieldset class="tracking">
+          <legend>Tracking</legend>
+          <label class="check"><input id="objective-counted" type="checkbox"> Count it: a number of times in the year</label>
+          <div class="target-row" id="target-row" hidden>
+            <label>Target
+              <input id="objective-target" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="20">
+            </label>
+            <label>Unit <small>(optional)</small>
+              <input id="objective-unit" maxlength="30" placeholder="times, books, km…">
+            </label>
+          </div>
+        </fieldset>
+        <label>Notes <small>(optional)</small>
+          <textarea id="objective-notes" maxlength="1000" rows="3" placeholder="Why it matters, how to get there"></textarea>
+        </label>
+        <p class="form-error" id="objective-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" id="objective-cancel" type="button">Cancel</button>
+          <button class="button button-primary" id="objective-submit" type="submit">Add</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="progress-dialog" aria-labelledby="progress-heading">
+      <form id="progress-form" autocomplete="off">
+        <h2 id="progress-heading">Add progress</h2>
+        <p class="dialog-subtitle" id="progress-subtitle"></p>
+        <div class="target-row">
+          <label>How many
+            <input id="progress-amount" type="number" min="1" max="10000" step="1" inputmode="numeric" required value="1">
+          </label>
+          <label>Day
+            <input id="progress-day" type="date" required>
+          </label>
+        </div>
+        <label>Note <small>(optional)</small>
+          <input id="progress-note" maxlength="200" placeholder="With the neighbours">
+        </label>
+        <p class="form-error" id="progress-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" id="progress-cancel" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Add</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
